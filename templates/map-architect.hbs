@@ -1,0 +1,198 @@
+<div class="ama-root">
+  <div class="ama-columns">
+    <!-- Left Column: Prompt, Presets & Settings -->
+    <div class="ama-controls">
+      <div class="ama-section">
+        <label class="ama-label">{{localize "AMA.UI.SceneName"}}</label>
+        <input type="text" name="sceneName" value="{{state.sceneName}}" placeholder="{{localize 'AMA.UI.SceneNamePlaceholder'}}" />
+      </div>
+
+      <div class="ama-section">
+        <label class="ama-label">{{localize "AMA.UI.Presets"}}</label>
+        <div class="ama-presets">
+          {{#each presets}}
+            <button type="button" class="ama-chip" data-action="applyPreset" data-preset="{{this.id}}">{{this.label}}</button>
+          {{/each}}
+        </div>
+      </div>
+
+      <div class="ama-section">
+        <label class="ama-label">{{localize "AMA.UI.Prompt"}}</label>
+        <textarea name="prompt" rows="4" placeholder="{{localize 'AMA.UI.PromptPlaceholder'}}">{{state.prompt}}</textarea>
+      </div>
+
+      <div class="ama-grid-2">
+        <div class="ama-field">
+          <label class="ama-label">{{localize "AMA.UI.Theme"}}</label>
+          <select name="theme">
+            <option value="auto" {{#if (eq state.theme "auto")}}selected{{/if}}>{{localize "AMA.Themes.Auto"}}</option>
+            <option value="dungeon" {{#if (eq state.theme "dungeon")}}selected{{/if}}>{{localize "AMA.Themes.Dungeon"}}</option>
+            <option value="interior" {{#if (eq state.theme "interior")}}selected{{/if}}>{{localize "AMA.Themes.Interior"}}</option>
+            <option value="crypt" {{#if (eq state.theme "crypt")}}selected{{/if}}>{{localize "AMA.Themes.Crypt"}}</option>
+            <option value="outdoor_city" {{#if (eq state.theme "outdoor_city")}}selected{{/if}}>{{localize "AMA.Themes.OutdoorCity"}}</option>
+            <option value="forest" {{#if (eq state.theme "forest")}}selected{{/if}}>{{localize "AMA.Themes.Forest"}}</option>
+          </select>
+        </div>
+
+        <div class="ama-field">
+          <label class="ama-label">{{localize "AMA.UI.GraphicsMode"}}</label>
+          <select name="graphicsMode">
+            <option value="ai_edit" {{#if (eq state.graphicsMode "ai_edit")}}selected{{/if}}>{{localize "AMA.Graphics.AiEdit"}}</option>
+            <option value="hybrid" {{#if (eq state.graphicsMode "hybrid")}}selected{{/if}}>{{localize "AMA.Graphics.Hybrid"}}</option>
+            <option value="procedural" {{#if (eq state.graphicsMode "procedural")}}selected{{/if}}>{{localize "AMA.Graphics.Procedural"}}</option>
+            <option value="custom_folder" {{#if (eq state.graphicsMode "custom_folder")}}selected{{/if}}>{{localize "AMA.Graphics.CustomFolder"}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="ama-grid-3">
+        <div class="ama-field">
+          <label class="ama-label">{{localize "AMA.UI.GridCols"}}</label>
+          <input type="number" name="gridCols" min="10" max="60" value="{{state.gridCols}}" />
+        </div>
+        <div class="ama-field">
+          <label class="ama-label">{{localize "AMA.UI.GridRows"}}</label>
+          <input type="number" name="gridRows" min="10" max="60" value="{{state.gridRows}}" />
+        </div>
+        <div class="ama-field">
+          <label class="ama-label">{{localize "AMA.UI.GridSize"}}</label>
+          <input type="number" name="gridSize" min="50" max="200" step="2" value="{{state.gridSize}}" />
+        </div>
+      </div>
+
+      <div class="ama-grid-3">
+        <div class="ama-field">
+          <label class="ama-label">{{localize "AMA.UI.MaxLights"}}</label>
+          <input type="number" name="maxLights" min="0" max="32" value="{{state.maxLights}}" />
+        </div>
+        <div class="ama-field">
+          <label class="ama-label">{{localize "AMA.UI.FogMode"}}</label>
+          <select name="fogMode">
+            <option value="individual" {{#if (eq state.fogMode "individual")}}selected{{/if}}>{{localize "AMA.Fog.Individual"}}</option>
+            <option value="shared" {{#if (eq state.fogMode "shared")}}selected{{/if}}>{{localize "AMA.Fog.Shared"}}</option>
+            <option value="disabled" {{#if (eq state.fogMode "disabled")}}selected{{/if}}>{{localize "AMA.Fog.Disabled"}}</option>
+          </select>
+        </div>
+        <div class="ama-field">
+          <label class="ama-label">{{localize "AMA.UI.Darkness"}}</label>
+          <select name="darknessMode">
+            <option value="auto" {{#if (eq state.darknessMode "auto")}}selected{{/if}}>{{localize "AMA.Darkness.Auto"}}</option>
+            <option value="day" {{#if (eq state.darknessMode "day")}}selected{{/if}}>{{localize "AMA.Darkness.Day"}}</option>
+            <option value="dusk" {{#if (eq state.darknessMode "dusk")}}selected{{/if}}>{{localize "AMA.Darkness.Dusk"}}</option>
+            <option value="night" {{#if (eq state.darknessMode "night")}}selected{{/if}}>{{localize "AMA.Darkness.Night"}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="ama-section">
+        <label class="ama-label">{{localize "AMA.UI.CustomTilesFolder"}}</label>
+        <div class="ama-input-row">
+          <input type="text" name="customTilesFolder" value="{{state.customTilesFolder}}" placeholder="assets/tiles" />
+          <button type="button" data-action="pickTilesFolder" title="{{localize 'AMA.UI.Browse'}}">
+            <i class="fa-solid fa-folder-open"></i>
+          </button>
+        </div>
+        {{#if state.tileScanSummary}}
+          <p class="ama-hint">{{state.tileScanSummary}}</p>
+        {{/if}}
+      </div>
+
+      <div class="ama-grid-2">
+        <div class="ama-field">
+          <label class="ama-label">{{localize "AMA.UI.UploadFolder"}}</label>
+          <div class="ama-input-row">
+            <input type="text" name="uploadFolder" value="{{state.uploadFolder}}" placeholder="assets/ai-maps" />
+            <button type="button" data-action="pickUploadFolder" title="{{localize 'AMA.UI.Browse'}}">
+              <i class="fa-solid fa-folder-open"></i>
+            </button>
+          </div>
+        </div>
+        <div class="ama-field">
+          <label class="ama-label">{{localize "AMA.UI.TargetScene"}}</label>
+          <select name="targetMode">
+            <option value="new" {{#if (eq state.targetMode "new")}}selected{{/if}}>{{localize "AMA.Target.New"}}</option>
+            {{#if hasActiveScene}}
+              <option value="active" {{#if (eq state.targetMode "active")}}selected{{/if}}>{{localize "AMA.Target.Active"}}</option>
+            {{/if}}
+          </select>
+        </div>
+      </div>
+
+      <label class="ama-checkbox">
+        <input type="checkbox" name="lightAnimation" {{#if state.lightAnimation}}checked{{/if}} />
+        <span>{{localize "AMA.UI.LightAnimation"}}</span>
+      </label>
+    </div>
+
+    <!-- Right Column: Live Blueprint Preview & AI Art Preview -->
+    <div class="ama-preview-pane">
+      <div class="ama-preview-header">
+        <span>{{localize "AMA.UI.PreviewTitle"}}</span>
+        <div class="ama-preview-badges">
+          {{#if hasAiArt}}
+            <button type="button" class="ama-tab-btn {{#unless showAiArt}}active{{/unless}}" data-action="togglePreviewTab" data-tab="blueprint">{{localize "AMA.UI.TabBlueprint"}}</button>
+            <button type="button" class="ama-tab-btn {{#if showAiArt}}active{{/if}}" data-action="togglePreviewTab" data-tab="art">{{localize "AMA.UI.TabAiArt"}} ({{aiArtKb}} KB)</button>
+          {{/if}}
+          {{#if previewStats}}
+            <span class="ama-badge">{{previewStats.resolution}} px</span>
+          {{/if}}
+        </div>
+      </div>
+
+      {{#if showAiArt}}
+        <img class="ama-preview-img" src="{{state.aiRenderedWebp.previewDataUrl}}" alt="AI Rendered Map" />
+      {{else}}
+        <canvas class="ama-preview-canvas" width="420" height="340"></canvas>
+      {{/if}}
+
+      <div class="ama-legend">
+        <span><i class="ama-dot ama-dot-wall"></i> {{localize "AMA.Legend.Wall"}}</span>
+        <span><i class="ama-dot ama-dot-door"></i> {{localize "AMA.Legend.Door"}}</span>
+        <span><i class="ama-dot ama-dot-secret"></i> {{localize "AMA.Legend.Secret"}}</span>
+        <span><i class="ama-dot ama-dot-window"></i> {{localize "AMA.Legend.Window"}}</span>
+        <span><i class="ama-dot ama-dot-light"></i> {{localize "AMA.Legend.Light"}}</span>
+      </div>
+
+      {{#if previewStats}}
+        <div class="ama-stats-grid">
+          <div><strong>{{previewStats.zones}}</strong><span>{{localize "AMA.Stats.Zones"}}</span></div>
+          <div><strong>{{previewStats.walls}}</strong><span>{{localize "AMA.Stats.Walls"}}</span></div>
+          <div><strong>{{previewStats.doors}}</strong><span>{{localize "AMA.Stats.Doors"}}</span></div>
+          <div><strong>{{previewStats.lights}}</strong><span>{{localize "AMA.Stats.Lights"}}</span></div>
+          <div><strong>{{previewStats.props}}</strong><span>{{localize "AMA.Stats.Props"}}</span></div>
+        </div>
+      {{/if}}
+
+      <div class="ama-notice">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>{{localize "AMA.Notice.TwoModelPipeline" imageModel=imageModelName}}</span>
+      </div>
+
+      {{#unless hasApiKey}}
+        <div class="ama-notice">
+          <i class="fa-solid fa-circle-info"></i>
+          <span>{{localize "AMA.Notice.NoApiKey"}}</span>
+        </div>
+      {{/unless}}
+
+      {{#if state.statusText}}
+        <div class="ama-status">{{state.statusText}}</div>
+      {{/if}}
+    </div>
+  </div>
+
+  <footer class="ama-footer-4">
+    <button type="button" data-action="generateProcedural" {{#if state.isBusy}}disabled{{/if}}>
+      <i class="fa-solid fa-dice"></i> {{localize "AMA.Buttons.GenerateProcedural"}}
+    </button>
+    <button type="button" class="ama-btn-ai" data-action="generateAi" {{#if state.isBusy}}disabled{{/if}}>
+      <i class="fa-solid fa-compass-drafting"></i> {{localize "AMA.Buttons.GenerateAI"}}
+    </button>
+    <button type="button" class="ama-btn-art" data-action="generateAiArt" {{#if state.isBusy}}disabled{{/if}}>
+      <i class="fa-solid fa-paintbrush"></i> {{localize "AMA.Buttons.GenerateAiArt"}}
+    </button>
+    <button type="button" class="ama-btn-build" data-action="buildScene" {{#if state.isBusy}}disabled{{/if}}>
+      <i class="fa-solid fa-map"></i> {{localize "AMA.Buttons.BuildScene"}}
+    </button>
+  </footer>
+</div>

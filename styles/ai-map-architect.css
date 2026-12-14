@@ -1,0 +1,247 @@
+.ai-map-architect-window .window-content {
+  padding: 12px;
+}
+
+.ama-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.ama-columns {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 14px;
+  min-height: 0;
+  flex: 1;
+}
+
+.ama-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.ama-section,
+.ama-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ama-label {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.ama-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ama-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.ama-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ama-chip {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.ama-input-row {
+  display: flex;
+  gap: 4px;
+}
+
+.ama-input-row input {
+  flex: 1;
+}
+
+.ama-input-row button {
+  width: 34px;
+  flex: 0 0 34px;
+  padding: 0;
+}
+
+.ama-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ama-hint {
+  margin: 0;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.ama-preview-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.ama-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.ama-preview-badges {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ama-tab-btn {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+.ama-tab-btn.active {
+  opacity: 1;
+  background: rgba(112, 82, 214, 0.35);
+  border-color: rgba(145, 118, 240, 0.75);
+}
+
+.ama-badge {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(255, 175, 85, 0.18);
+  border: 1px solid rgba(255, 175, 85, 0.4);
+}
+
+.ama-preview-canvas,
+.ama-preview-img {
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+  height: auto;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #101318;
+}
+
+.ama-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.ama-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 3px;
+}
+
+.ama-dot-wall { background: #f2ede4; }
+.ama-dot-door { background: #e69b38; }
+.ama-dot-secret { background: #b55ef2; }
+.ama-dot-window { background: #5cd6ff; }
+.ama-dot-light { background: #ffc45f; }
+
+.ama-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+
+.ama-stats-grid > div {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  padding: 5px 2px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ama-stats-grid strong {
+  font-size: 14px;
+}
+
+.ama-stats-grid span {
+  font-size: 10px;
+  opacity: 0.78;
+}
+
+.ama-notice,
+.ama-status {
+  font-size: 11px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ama-notice {
+  background: rgba(70, 145, 225, 0.16);
+  border: 1px solid rgba(70, 145, 225, 0.35);
+}
+
+.ama-status {
+  background: rgba(70, 195, 125, 0.16);
+  border: 1px solid rgba(70, 195, 125, 0.35);
+}
+
+.ama-footer,
+.ama-footer-4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1.2fr;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ama-btn-ai {
+  background: rgba(112, 82, 214, 0.35);
+  border-color: rgba(145, 118, 240, 0.65);
+}
+
+.ama-btn-art {
+  background: rgba(214, 128, 46, 0.35);
+  border-color: rgba(242, 162, 82, 0.7);
+}
+
+.ama-btn-build {
+  background: rgba(46, 148, 86, 0.38);
+  border-color: rgba(78, 195, 122, 0.7);
+  font-weight: 600;
+}
+
+.ama-directory-btn {
+  margin-top: 4px;
+  width: 100%;
+}

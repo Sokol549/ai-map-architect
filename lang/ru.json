@@ -1,0 +1,180 @@
+{
+  "AMA": {
+    "WindowTitle": "AI Map Architect — Генератор карт для FVTT",
+    "ToolTitle": "AI Map Architect (Генератор карт)",
+    "DirectoryButton": "AI Генератор карт",
+    "Presets": {
+      "Tavern": "Таверна",
+      "Dungeon": "Подземелье",
+      "Street": "Улица / Засада",
+      "Crypt": "Склеп",
+      "Forest": "Лесной лагерь"
+    },
+    "UI": {
+      "SceneName": "Название сцены",
+      "SceneNamePlaceholder": "Оставьте пустым — возьмётся из плана ИИ",
+      "Presets": "Быстрые шаблоны",
+      "Prompt": "Описание карты для ИИ",
+      "PromptPlaceholder": "Опишите комнаты, двери, свет, объекты и атмосферу...",
+      "Theme": "Биом / Стиль",
+      "GraphicsMode": "Графика",
+      "GridCols": "Клеток (Ш)",
+      "GridRows": "Клеток (В)",
+      "GridSize": "Размер клетки (px)",
+      "MaxLights": "Лимит светов",
+      "FogMode": "Туман войны",
+      "Darkness": "Освещённость",
+      "CustomTilesFolder": "Папка со своими тайлами (Data)",
+      "UploadFolder": "Папка сохранения .webp",
+      "TargetScene": "Куда применить",
+      "Browse": "Выбрать папку",
+      "LightAnimation": "Анимация источников света (снижает FPS)",
+      "PreviewTitle": "Предпросмотр",
+      "TabBlueprint": "Схема",
+      "TabAiArt": "ИИ-арт"
+    },
+    "Themes": {
+      "Auto": "Авто (по описанию)",
+      "Dungeon": "Подземелье",
+      "Interior": "Интерьер / Здание",
+      "Crypt": "Склеп / Катакомбы",
+      "OutdoorCity": "Город / Улица",
+      "Forest": "Лес / Природа"
+    },
+    "Graphics": {
+      "AiEdit": "2-модельный ИИ (Чертёж → ИИ-арт .webp)",
+      "Hybrid": "Гибрид (свои тайлы + процедурный рендер)",
+      "Procedural": "Только процедурный рендер (.webp)",
+      "CustomFolder": "Приоритет своих тайлов из папки"
+    },
+    "ImageModes": {
+      "Auto": "Авто (OpenAI /images/edits или OpenRouter Chat)",
+      "ImagesEdits": "OpenAI Image Edit (/images/edits)",
+      "ChatMultimodal": "Multimodal Chat (/chat/completions — OpenRouter / Gemini)",
+      "ImagesGenerations": "Image Generation (/images/generations)"
+    },
+    "Fog": {
+      "Individual": "Индивидуальный",
+      "Shared": "Общий (партия)",
+      "Disabled": "Отключён"
+    },
+    "Darkness": {
+      "Auto": "Авто",
+      "Day": "День",
+      "Dusk": "Сумерки",
+      "Night": "Ночь / Тьма"
+    },
+    "Target": {
+      "New": "Создать новую сцену",
+      "Active": "Обновить активную сцену"
+    },
+    "Legend": {
+      "Wall": "Стена",
+      "Door": "Дверь",
+      "Secret": "Тайная",
+      "Window": "Окно",
+      "Light": "Свет"
+    },
+    "Stats": {
+      "Zones": "Зон",
+      "Walls": "Стен",
+      "Doors": "Дверей",
+      "Lights": "Светов",
+      "Props": "Объектов"
+    },
+    "Buttons": {
+      "GenerateProcedural": "Схема без ИИ",
+      "GenerateAI": "1. AI Чертёж",
+      "GenerateAiArt": "2. ИИ-картинка",
+      "BuildScene": "3. В сцену (.webp)"
+    },
+    "Notice": {
+      "TwoModelPipeline": "2-модельный режим: сначала чертёж (JSON + стены/двери), затем модель «{imageModel}» рисует карту строго по схеме.",
+      "NoApiKey": "API-ключ не задан — можно использовать «Схема без ИИ» или указать ключи моделей в настройках модуля."
+    },
+    "Status": {
+      "PresetLoaded": "Шаблон загружен. Можно отредактировать описание и сгенерировать карту.",
+      "ProceduralReady": "Процедурный план готов. Можно сразу создать сцену или нажать «2. ИИ-картинка».",
+      "QueryingAI": "Шаг 1: запрос чертежа у модели {model}...",
+      "AIReady": "Чертёж «{title}» готов. Нажмите «2. ИИ-картинка» или «3. В сцену».",
+      "QueryingImageAI": "Шаг 2: отрисовка карты моделью {model} строго по чертежу...",
+      "ImageAIReady": "ИИ-карта отрисована и сжата в .webp ({kb} КБ, режим: {mode}). Нажмите «3. В сцену».",
+      "RenderingWebP": "Запекание карты в лёгкий .webp и создание сцены...",
+      "SceneBuilt": "Готово! {width}×{height}px ({kb} КБ .webp) | Стен: {walls} | Светов: {lights}",
+      "TilesScanned": "Найдено файлов: {totalFiles} (полов: {matchedFloors}, объектов: {matchedProps})"
+    },
+    "Errors": {
+      "GMOnly": "AI Map Architect доступен только Гейммастеру.",
+      "EmptyPrompt": "Введите описание карты перед запросом к ИИ.",
+      "AIFailed": "Ошибка запроса чертежа (Модель #1)",
+      "ImageAIFailed": "Ошибка генерации картинки (Модель #2)",
+      "BuildFailed": "Ошибка создания сцены"
+    },
+    "Settings": {
+      "ApiBaseUrl": {
+        "Name": "[Модель #1: Чертёж] URL OpenAI-совместимого API",
+        "Hint": "Например: https://api.openai.com/v1, https://openrouter.ai/api/v1, https://api.deepseek.com/v1 или http://localhost:11434/v1"
+      },
+      "ApiKey": {
+        "Name": "[Модель #1: Чертёж] API-ключ провайдера",
+        "Hint": "Bearer-ключ для текстовой модели (JSON). Для локальных моделей можно оставить пустым."
+      },
+      "AiModel": {
+        "Name": "[Модель #1: Чертёж] Текстовая модель (JSON)",
+        "Hint": "Модель, строящая сетку комнат, дверей и света (например: gpt-4o-mini, deepseek-chat, qwen2.5:14b)."
+      },
+      "AiTemperature": {
+        "Name": "[Модель #1: Чертёж] Температура генерации",
+        "Hint": "0.5–0.8 оптимально для чёткой геометрии комнат."
+      },
+      "ImageApiBaseUrl": {
+        "Name": "[Модель #2: Картинка] URL API изображений",
+        "Hint": "Оставьте пустым, чтобы использовать тот же URL, что у Модели #1 (или укажите другой, например OpenRouter / локальный прокси)."
+      },
+      "ImageApiKey": {
+        "Name": "[Модель #2: Картинка] API-ключ изображений",
+        "Hint": "Оставьте пустым, чтобы использовать ключ Модели #1."
+      },
+      "ImageModel": {
+        "Name": "[Модель #2: Картинка] Модель отрисовки карты",
+        "Hint": "Например: gpt-image-1 (OpenAI) или google/gemini-2.5-flash-image-preview (OpenRouter)."
+      },
+      "ImageApiMode": {
+        "Name": "[Модель #2: Картинка] Режим API",
+        "Hint": "Авто выбирает /images/edits (OpenAI) или мультимодальный /chat/completions (OpenRouter/Gemini)."
+      },
+      "ImageStylePrompt": {
+        "Name": "[Модель #2: Картинка] Дополнительный стиль арта",
+        "Hint": "Необязательная добавка к жёсткому top-down промпту (например: dark fantasy watercolor, Forgotten Adventures style)."
+      },
+      "UploadFolder": {
+        "Name": "Папка для сохранения карт (.webp)",
+        "Hint": "Относительный путь в Foundry Data (не используйте корень или папку modules/)."
+      },
+      "CustomTilesFolder": {
+        "Name": "Папка пользовательских тайлов",
+        "Hint": "Необязательно: путь в Foundry Data с .webp/.png тайлами для гибридного режима."
+      },
+      "DefaultGridSize": {
+        "Name": "Размер клетки по умолчанию (px)",
+        "Hint": "100 px — оптимальный баланс чёткости и веса файла."
+      },
+      "DefaultMaxLights": {
+        "Name": "Максимум источников света на сцену",
+        "Hint": "Ограничение числа динамических светов для стабильных 60 FPS (рекомендуется 8–16)."
+      },
+      "LightAnimation": {
+        "Name": "Анимация источников света по умолчанию",
+        "Hint": "Отключено по умолчанию для максимальной производительности WebGL."
+      },
+      "WebpQuality": {
+        "Name": "Качество сжатия .webp",
+        "Hint": "0.82–0.88 даёт чёткую картинку при весе 200–900 КБ."
+      },
+      "FogMode": {
+        "Name": "Режим тумана войны по умолчанию",
+        "Hint": "В Foundry v14 поддерживается индивидуальный и общий туман войны."
+      }
+    }
+  }
+}

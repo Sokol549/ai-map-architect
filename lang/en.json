@@ -1,0 +1,180 @@
+{
+  "AMA": {
+    "WindowTitle": "AI Map Architect — FVTT Optimized Generator",
+    "ToolTitle": "AI Map Architect",
+    "DirectoryButton": "AI Map Architect",
+    "Presets": {
+      "Tavern": "Tavern",
+      "Dungeon": "Dungeon",
+      "Street": "City Street",
+      "Crypt": "Crypt",
+      "Forest": "Forest Camp"
+    },
+    "UI": {
+      "SceneName": "Scene Name",
+      "SceneNamePlaceholder": "Leave blank to use AI plan title",
+      "Presets": "Quick Presets",
+      "Prompt": "Map Prompt for AI",
+      "PromptPlaceholder": "Describe rooms, doors, lighting, props, and atmosphere...",
+      "Theme": "Biome / Style",
+      "GraphicsMode": "Graphics Mode",
+      "GridCols": "Grid Width",
+      "GridRows": "Grid Height",
+      "GridSize": "Grid Size (px)",
+      "MaxLights": "Max Lights",
+      "FogMode": "Fog of War",
+      "Darkness": "Darkness",
+      "CustomTilesFolder": "Custom Tiles Folder (Data)",
+      "UploadFolder": "WebP Upload Folder",
+      "TargetScene": "Target",
+      "Browse": "Browse folder",
+      "LightAnimation": "Enable light shader animations (lower FPS)",
+      "PreviewTitle": "Preview",
+      "TabBlueprint": "Blueprint",
+      "TabAiArt": "AI Art"
+    },
+    "Themes": {
+      "Auto": "Auto (from prompt)",
+      "Dungeon": "Dungeon",
+      "Interior": "Interior / Building",
+      "Crypt": "Crypt / Catacombs",
+      "OutdoorCity": "City / Street",
+      "Forest": "Forest / Wilderness"
+    },
+    "Graphics": {
+      "AiEdit": "2-Model AI (Blueprint → AI Art .webp)",
+      "Hybrid": "Hybrid (custom tiles + procedural fallback)",
+      "Procedural": "Procedural WebP only",
+      "CustomFolder": "Prefer custom tiles folder"
+    },
+    "ImageModes": {
+      "Auto": "Auto (OpenAI /images/edits or OpenRouter Chat)",
+      "ImagesEdits": "OpenAI Image Edit (/images/edits)",
+      "ChatMultimodal": "Multimodal Chat (/chat/completions — OpenRouter / Gemini)",
+      "ImagesGenerations": "Image Generation (/images/generations)"
+    },
+    "Fog": {
+      "Individual": "Individual",
+      "Shared": "Shared (Party)",
+      "Disabled": "Disabled"
+    },
+    "Darkness": {
+      "Auto": "Auto",
+      "Day": "Daylight",
+      "Dusk": "Dusk",
+      "Night": "Night / Pitch Dark"
+    },
+    "Target": {
+      "New": "Create New Scene",
+      "Active": "Overwrite Active Scene"
+    },
+    "Legend": {
+      "Wall": "Wall",
+      "Door": "Door",
+      "Secret": "Secret",
+      "Window": "Window",
+      "Light": "Light"
+    },
+    "Stats": {
+      "Zones": "Zones",
+      "Walls": "Walls",
+      "Doors": "Doors",
+      "Lights": "Lights",
+      "Props": "Props"
+    },
+    "Buttons": {
+      "GenerateProcedural": "Procedural (No AI)",
+      "GenerateAI": "1. AI Blueprint",
+      "GenerateAiArt": "2. AI Art",
+      "BuildScene": "3. Build Scene"
+    },
+    "Notice": {
+      "TwoModelPipeline": "2-Model Pipeline: Model #1 creates JSON layout & walls, then \"{imageModel}\" renders strict top-down art onto it.",
+      "NoApiKey": "No API key set — you can use Procedural (No AI) or configure OpenAI-compatible keys in Module Settings."
+    },
+    "Status": {
+      "PresetLoaded": "Preset loaded. Customize the prompt and generate.",
+      "ProceduralReady": "Procedural blueprint ready. Click 2. AI Art or 3. Build Scene.",
+      "QueryingAI": "Step 1: querying blueprint model {model}...",
+      "AIReady": "Blueprint \"{title}\" ready. Click 2. AI Art or 3. Build Scene.",
+      "QueryingImageAI": "Step 2: rendering top-down map with {model} from blueprint...",
+      "ImageAIReady": "AI Art rendered & compressed to .webp ({kb} KB, mode: {mode}). Click 3. Build Scene.",
+      "RenderingWebP": "Baking WebP map and building Foundry Scene...",
+      "SceneBuilt": "Built {width}x{height}px ({kb} KB .webp) | Walls: {walls} | Lights: {lights}",
+      "TilesScanned": "Scanned {totalFiles} images (floors: {matchedFloors}, props: {matchedProps})"
+    },
+    "Errors": {
+      "GMOnly": "AI Map Architect is available to Gamemasters only.",
+      "EmptyPrompt": "Please enter a map description before querying AI.",
+      "AIFailed": "Blueprint AI request failed (Model #1)",
+      "ImageAIFailed": "Image AI request failed (Model #2)",
+      "BuildFailed": "Scene build failed"
+    },
+    "Settings": {
+      "ApiBaseUrl": {
+        "Name": "[Model #1: Blueprint] OpenAI-Compatible Base URL",
+        "Hint": "Examples: https://api.openai.com/v1, https://openrouter.ai/api/v1, https://api.deepseek.com/v1, or http://localhost:11434/v1"
+      },
+      "ApiKey": {
+        "Name": "[Model #1: Blueprint] API Key",
+        "Hint": "Bearer token for the JSON blueprint LLM. Leave blank for local Ollama / LM Studio."
+      },
+      "AiModel": {
+        "Name": "[Model #1: Blueprint] Text Model (JSON)",
+        "Hint": "Model generating room/wall/light layout (e.g., gpt-4o-mini, deepseek-chat, qwen2.5:14b)."
+      },
+      "AiTemperature": {
+        "Name": "[Model #1: Blueprint] Temperature",
+        "Hint": "0.5-0.8 is ideal for structured room layouts."
+      },
+      "ImageApiBaseUrl": {
+        "Name": "[Model #2: Art] Image API Base URL",
+        "Hint": "Leave blank to reuse Model #1 Base URL, or specify another provider."
+      },
+      "ImageApiKey": {
+        "Name": "[Model #2: Art] Image API Key",
+        "Hint": "Leave blank to reuse Model #1 API Key."
+      },
+      "ImageModel": {
+        "Name": "[Model #2: Art] Image Generation/Edit Model",
+        "Hint": "Examples: gpt-image-1 (OpenAI) or google/gemini-2.5-flash-image-preview (OpenRouter)."
+      },
+      "ImageApiMode": {
+        "Name": "[Model #2: Art] API Mode",
+        "Hint": "Auto picks /images/edits (OpenAI) or multimodal /chat/completions (OpenRouter/Gemini)."
+      },
+      "ImageStylePrompt": {
+        "Name": "[Model #2: Art] Custom Style Add-on",
+        "Hint": "Optional style instructions appended to the strict top-down orthographic prompt."
+      },
+      "UploadFolder": {
+        "Name": "Map Upload Folder (.webp)",
+        "Hint": "Relative path under Foundry User Data (avoid root or modules/)."
+      },
+      "CustomTilesFolder": {
+        "Name": "Custom Tiles Folder",
+        "Hint": "Optional path in Foundry User Data containing .webp/.png tile assets."
+      },
+      "DefaultGridSize": {
+        "Name": "Default Grid Size (px)",
+        "Hint": "100 px balances crisp visuals and lightweight WebP size."
+      },
+      "DefaultMaxLights": {
+        "Name": "Max Ambient Lights per Scene",
+        "Hint": "Caps dynamic light count for smooth 60 FPS performance (8-16 recommended)."
+      },
+      "LightAnimation": {
+        "Name": "Enable Light Animations by Default",
+        "Hint": "Disabled by default for maximum WebGL performance."
+      },
+      "WebpQuality": {
+        "Name": "WebP Compression Quality",
+        "Hint": "0.82-0.88 produces sharp maps around 200-900 KB."
+      },
+      "FogMode": {
+        "Name": "Default Fog Exploration Mode",
+        "Hint": "Supports Foundry v14 Individual and Shared fog modes."
+      }
+    }
+  }
+}
